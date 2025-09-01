@@ -1,0 +1,25 @@
+services: 
+  db: 
+    image: postgres:15 
+    container_name: pg-Product-new 
+    restart: always 
+    environment: 
+      POSTGRES_USER: user 
+      POSTGRES_PASSWORD: pass 
+      POSTGRES_DB: ProductDB 
+    ports: 
+      - "5432:5432" 
+    volumes: 
+      - pgdata:/var/lib/postgresql/data 
+ 
+  adminer: 
+    image: adminer 
+    container_name: adminerProduct 
+    restart: always 
+    ports: 
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes: 
+  pgdata:
